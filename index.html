@@ -10,118 +10,42 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
         
-        :root {
-            --gold-primary: #FFD700;
-            --gold-secondary: #FDB931;
-            --bg-deep: #050510;
-        }
-
+        :root { --gold-primary: #FFD700; --bg-deep: #050510; }
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-deep);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 20%),
-                radial-gradient(circle at 90% 80%, rgba(234, 179, 8, 0.1) 0%, transparent 20%);
+            background-image: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #050510 100%);
             color: #ffffff;
             overflow-x: hidden;
         }
-        
         .font-heading { font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
-        
-        /* Glassmorphism Panels */
-        .glass-panel {
-            background: rgba(20, 20, 30, 0.6);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-        }
-
-        .glass-btn {
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        /* Animations */
-        @keyframes shine {
-            0% { background-position: 200% center; }
-            100% { background-position: -200% center; }
-        }
-        
-        .gold-gradient-text {
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            background-size: 200% auto;
-            color: #000;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
-            font-weight: 800;
-        }
-
+        .glass-panel { background: rgba(20, 20, 30, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+        .gold-gradient-text { background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
         .animate-enter { animation: slideIn 0.5s ease-out forwards; }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .pulse-urgent { animation: pulseRed 1s infinite; }
-        @keyframes pulseRed {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-
+        @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
         /* Loader */
-        .loader {
-            width: 48px; height: 48px;
-            border: 5px solid #FFF;
-            border-bottom-color: #FF3D00;
-            border-radius: 50%;
-            display: inline-block;
-            box-sizing: border-box;
-            animation: rotation 1s linear infinite;
-        }
+        .loader { width: 48px; height: 48px; border: 5px solid #FFF; border-bottom-color: #FF3D00; border-radius: 50%; display: inline-block; animation: rotation 1s linear infinite; }
         @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
         /* Ticker */
-        .ticker-wrap {
-            position: fixed; bottom: 0; left: 0; width: 100%;
-            background-color: rgba(0,0,0,0.9); border-top: 1px solid #333;
-            height: 40px; overflow: hidden; z-index: 40;
-        }
-        .ticker {
-            display: inline-block; height: 40px; line-height: 40px; white-space: nowrap;
-            padding-left: 100%; box-sizing: content-box;
-            animation-iteration-count: infinite; animation-timing-function: linear;
-            animation-name: ticker; animation-duration: 30s;
-        }
+        .ticker-wrap { position: fixed; bottom: 0; left: 0; width: 100%; background-color: rgba(0,0,0,0.9); border-top: 1px solid #333; height: 40px; overflow: hidden; z-index: 40; }
+        .ticker { display: inline-block; height: 40px; line-height: 40px; white-space: nowrap; padding-left: 100%; animation: ticker 30s linear infinite; }
         @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
         .ticker__item { display: inline-block; padding: 0 2rem; font-size: 0.9rem; color: #aaa; }
     </style>
 </head>
 <body class="flex flex-col h-screen">
 
-    <!-- SOUND MANAGER (Invisible) -->
     <div id="audio-controls"></div>
 
     <!-- NAVBAR -->
     <nav class="bg-black/80 backdrop-blur-md border-b border-white/10 p-4 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-gradient-to-br from-yellow-500 to-red-600 rounded-lg flex items-center justify-center shadow-lg transform rotate-3">
-                    <i class="fas fa-gavel text-white text-lg"></i>
-                </div>
+                <i class="fas fa-gavel text-yellow-500 text-2xl"></i>
                 <div>
                     <div class="text-2xl font-black font-heading tracking-widest text-white leading-none">CPL <span class="text-yellow-500">PRO</span></div>
-                    <div class="text-[10px] text-gray-400 uppercase tracking-[0.2em] leading-none">Premier League Auction</div>
                 </div>
             </div>
             <div id="user-display" class="hidden flex items-center space-x-4">
@@ -138,14 +62,12 @@
 
     <!-- MAIN APP AREA -->
     <div id="app" class="flex-grow flex flex-col items-center justify-center p-4 relative overflow-y-auto">
-        <!-- Views injected here -->
         <div class="text-center animate-enter">
             <span class="loader mb-6"></span>
-            <p class="text-gray-400 font-heading tracking-widest text-lg">ESTABLISHING SATELLITE LINK...</p>
+            <p class="text-gray-400 font-heading tracking-widest text-lg">CONNECTING TO FIREBASE CLOUD...</p>
         </div>
     </div>
 
-    <!-- TICKER -->
     <div class="ticker-wrap">
         <div class="ticker" id="news-ticker">
             <div class="ticker__item">Welcome to the College Premier League Auction Live.</div>
@@ -160,9 +82,7 @@
                 <h2 class="text-2xl font-heading text-white">TEAM SQUADS</h2>
                 <button onclick="toggleSquadModal()" class="text-gray-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
             </div>
-            <div class="flex-grow overflow-y-auto" id="squad-content">
-                <!-- Squads injected here -->
-            </div>
+            <div class="flex-grow overflow-y-auto" id="squad-content"></div>
         </div>
     </div>
 
@@ -170,7 +90,29 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, doc, onSnapshot, setDoc, updateDoc, getDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // ======================================================
+        // FIREBASE CONFIGURATION (Integrated)
+        // ======================================================
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyDawslR_eSEADaehf9kmiiDOmdxw540kHQ",
+            authDomain: "auctionapp-ccc4d.firebaseapp.com",
+            projectId: "auctionapp-ccc4d",
+            storageBucket: "auctionapp-ccc4d.firebasestorage.app",
+            messagingSenderId: "429832028005",
+            appId: "1:429832028005:web:c9bb5dc73015254e64eb8c"
+        };
+        
+        // ======================================================
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        // Unique ID for the auction room (Can be anything)
+        const AUCTION_DOC_ID = 'live_auction_room_v1'; 
 
         // --- AUDIO ENGINE ---
         const AudioEngine = {
@@ -191,7 +133,6 @@
             playBid: function() { this.playTone(800, 'sine', 0.1, 0.2); this.playTone(1200, 'triangle', 0.1, 0.1); },
             playTick: function() { this.playTone(400, 'square', 0.05, 0.05); },
             playSold: function() { 
-                // Victory Chord
                 this.playTone(440, 'triangle', 0.5, 0.2);
                 setTimeout(() => this.playTone(554, 'triangle', 0.5, 0.2), 100);
                 setTimeout(() => this.playTone(659, 'triangle', 0.8, 0.2), 200);
@@ -199,25 +140,17 @@
             playUrgent: function() { this.playTone(200, 'sawtooth', 0.2, 0.1); }
         };
 
-        // --- FIREBASE SETUP ---
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        
-        // --- CONSTANTS & DATA ---
         const PLAYERS_DATA = [
-            { id:0, name:"Banti", tier:1, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Banti&clothing=blazerAndShirt&eyes=happy" },
-            { id:1, name:"Santosh", tier:1, role:"Batting AR", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Santosh&clothing=collarAndSweater" },
-            { id:2, name:"Sumit", tier:1, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Sumit&clothing=hoodie" },
-            { id:3, name:"Aditya", tier:1, role:"Batsman", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Aditya&clothing=graphicShirt" },
-            { id:4, name:"Naman", tier:2, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Naman&clothing=shirtCrewNeck" },
-            { id:5, name:"Billu", tier:2, role:"Batsman", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Billu&clothing=shirtVNeck" },
-            { id:6, name:"Uttkarsh", tier:2, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Uttkarsh&clothing=overall" },
-            { id:7, name:"Prince", tier:2, role:"Bowler", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Prince&clothing=blazerAndShirt" },
-            { id:8, name:"Kunal", tier:3, role:"Fielder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Kunal&clothing=hoodie" },
-            { id:9, name:"Gourav", tier:3, role:"Fielder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Gourav&clothing=graphicShirt" }
+            { id:0, name:"Banti", tier:1, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Banti" },
+            { id:1, name:"Santosh", tier:1, role:"Batting AR", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Santosh" },
+            { id:2, name:"Sumit", tier:1, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Sumit" },
+            { id:3, name:"Aditya", tier:1, role:"Batsman", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Aditya" },
+            { id:4, name:"Naman", tier:2, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Naman" },
+            { id:5, name:"Billu", tier:2, role:"Batsman", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Billu" },
+            { id:6, name:"Uttkarsh", tier:2, role:"All-Rounder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Uttkarsh" },
+            { id:7, name:"Prince", tier:2, role:"Bowler", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Prince" },
+            { id:8, name:"Kunal", tier:3, role:"Fielder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Kunal" },
+            { id:9, name:"Gourav", tier:3, role:"Fielder", price:0, sold:false, team:null, img:"https://api.dicebear.com/7.x/avataaars/svg?seed=Gourav" }
         ];
 
         const TIER_CONFIG = {
@@ -226,25 +159,19 @@
             3: { base: 30, increment: 5 }
         };
 
-        const AUCTION_TIME = 45; // seconds
+        const AUCTION_TIME = 45;
 
-        // --- STATE & VARS ---
         let globalState = null;
         let currentUserRole = sessionStorage.getItem('cpl_role') || null;
         let authUser = null;
         let lastTimerVal = 0;
         let lastHighestBidder = null;
-        let lastSoldId = null;
-        
-        // --- AUTH ---
-        const initAuth = async () => {
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(auth, __initial_auth_token);
-            } else {
-                await signInAnonymously(auth);
-            }
-        };
-        initAuth();
+
+        // INIT
+        signInAnonymously(auth).catch(e => {
+            alert("Error connecting to database. Please ensure you enabled 'Anonymous Auth' in Firebase Console.");
+            console.error(e);
+        });
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -254,50 +181,50 @@
         });
 
         async function connectToRoom() {
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'auction_room_v1');
+            // Note: In Cloudflare, we don't need 'appId' in the path, just use a root collection
+            const docRef = doc(db, 'cpl_auctions', AUCTION_DOC_ID);
             
-            const snap = await getDoc(docRef);
-            if (!snap.exists()) {
-                await setDoc(docRef, {
-                    players: PLAYERS_DATA,
-                    purse: { "Red Bull": 500, "Black Dog": 500 },
-                    currentPlayerId: null,
-                    timer: 0,
-                    running: false,
-                    highestBidder: null,
-                    history: ["Broadcast Started"]
-                });
-            }
-
-            onSnapshot(docRef, (docSnap) => {
-                if (docSnap.exists()) {
-                    const newState = docSnap.data();
-                    handleEffects(newState);
-                    globalState = newState;
-                    renderApp();
-                    updateTicker();
+            try {
+                const snap = await getDoc(docRef);
+                if (!snap.exists()) {
+                    await setDoc(docRef, {
+                        players: PLAYERS_DATA,
+                        purse: { "Red Bull": 500, "Black Dog": 500 },
+                        currentPlayerId: null,
+                        timer: 0,
+                        running: false,
+                        highestBidder: null,
+                        history: ["Broadcast Started"]
+                    });
                 }
-            });
+
+                onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const newState = docSnap.data();
+                        handleEffects(newState);
+                        globalState = newState;
+                        renderApp();
+                        updateTicker();
+                    }
+                });
+            } catch (e) {
+                console.error("Database Error:", e);
+                // alert("Database connection failed. Did you create the Firestore Database in the Firebase Console?");
+            }
         }
 
         function handleEffects(newState) {
             if (!globalState) return;
-
-            // 1. Bid Sound
             if (newState.highestBidder !== lastHighestBidder && newState.highestBidder !== null) {
                 AudioEngine.playBid();
                 lastHighestBidder = newState.highestBidder;
-            } else if (newState.highestBidder === null) {
-                lastHighestBidder = null;
-            }
+            } else if (newState.highestBidder === null) { lastHighestBidder = null; }
 
-            // 2. Timer Tick (Only < 10s)
             if (newState.running && newState.timer < 10 && newState.timer !== lastTimerVal) {
                 AudioEngine.playUrgent();
                 lastTimerVal = newState.timer;
             }
 
-            // 3. Sold Effect
             const justSold = newState.players.find(p => p.sold && (!globalState.players.find(old => old.id === p.id).sold));
             if (justSold) {
                 AudioEngine.playSold();
@@ -306,8 +233,7 @@
         }
 
         function fireConfetti() {
-            var duration = 3000;
-            var end = Date.now() + duration;
+            var end = Date.now() + 3000;
             (function frame() {
                 confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#FFD700', '#FFFFFF'] });
                 confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#FF0000', '#0000FF'] });
@@ -315,10 +241,9 @@
             }());
         }
 
-        // --- ACTIONS ---
         async function pushState(updates) {
             if(!authUser) return;
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'auction_room_v1');
+            const docRef = doc(db, 'cpl_auctions', AUCTION_DOC_ID);
             await updateDoc(docRef, updates);
         }
 
@@ -362,7 +287,6 @@
         window.sellPlayer = async (team) => {
             const pIdx = globalState.players.findIndex(x => x.id == globalState.currentPlayerId);
             const p = globalState.players[pIdx];
-
             if (globalState.purse[team] < p.price) return alert("Cannot afford!");
 
             const newPlayers = [...globalState.players];
@@ -394,7 +318,7 @@
 
         window.resetAuction = async () => {
             if(!confirm("Reset everything?")) return;
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'auction_room_v1');
+            const docRef = doc(db, 'cpl_auctions', AUCTION_DOC_ID);
             await setDoc(docRef, {
                 players: PLAYERS_DATA,
                 purse: { "Red Bull": 500, "Black Dog": 500 },
@@ -406,14 +330,12 @@
             });
         };
 
-        // Host timer loop
         setInterval(() => {
             if(currentUserRole === 'host' && globalState && globalState.running && globalState.timer > 0) {
                 pushState({ timer: globalState.timer - 1 });
             }
         }, 1000);
 
-        // --- UI ---
         window.login = () => {
             const r = document.getElementById('role').value;
             const p = document.getElementById('password').value;
@@ -435,7 +357,6 @@
             const c = document.getElementById('squad-content');
             if(m.classList.contains('hidden')) {
                 m.classList.remove('hidden');
-                // Render content
                 if(!globalState) return;
                 const teams = ["Red Bull", "Black Dog"];
                 let html = '<div class="grid grid-cols-1 md:grid-cols-2 gap-8">';
@@ -473,7 +394,6 @@
         function updateTicker() {
             if(!globalState) return;
             const t = document.getElementById('news-ticker');
-            // Take last 5 history items
             const recent = globalState.history.slice().reverse().slice(0, 5);
             t.innerHTML = recent.map(r => `<div class="ticker__item">${r}</div>`).join('');
         }
@@ -486,7 +406,6 @@
 
             if(!globalState) return;
 
-            // Login
             if(!currentUserRole) {
                 userDisplay.classList.add('hidden');
                 app.innerHTML = `
@@ -517,7 +436,7 @@
                                 <button onclick="login()" class="w-full bg-gradient-to-r from-yellow-500 to-orange-600 text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-yellow-500/20 hover:scale-[1.02] transition font-heading tracking-wider">
                                     ENTER AUCTION ROOM
                                 </button>
-                                <p class="text-center text-[10px] text-gray-600">Secure connection via Firebase Satellite</p>
+                                <p class="text-center text-[10px] text-gray-600">Secure Cloud Connection</p>
                             </div>
                         </div>
                     </div>
@@ -525,7 +444,6 @@
                 return;
             }
 
-            // Dashboard Header
             userDisplay.classList.remove('hidden');
             roleBadge.innerText = currentUserRole;
             roleBadge.className = `px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest shadow-lg ${currentUserRole==='host'?'bg-purple-600 text-white shadow-purple-500/30':(currentUserRole==='Red Bull'?'bg-red-600 text-white shadow-red-500/30':'bg-white text-black shadow-white/30')}`;
@@ -537,10 +455,7 @@
                 purseDisplay.classList.add('hidden');
             }
 
-            // Dashboard Content
             let mainHtml = '';
-            
-            // 1. Player Card
             const player = globalState.currentPlayerId !== null ? globalState.players.find(p => p.id == globalState.currentPlayerId) : null;
             
             if(player) {
@@ -549,12 +464,10 @@
                 
                 mainHtml = `
                     <div class="glass-panel w-full max-w-5xl rounded-3xl p-1 relative overflow-hidden mb-6 animate-enter shadow-2xl">
-                        <!-- Background Glows -->
                         <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
                         <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
                         <div class="bg-black/40 rounded-[22px] p-6 md:p-8 relative z-10">
-                            <!-- Header Info -->
                             <div class="flex justify-between items-start mb-6">
                                 <div class="flex items-center gap-3">
                                     <span class="bg-white/10 text-white px-3 py-1 rounded text-xs font-bold border border-white/10">LOT #${player.id + 1}</span>
@@ -565,9 +478,7 @@
                                     <div class="text-5xl md:text-6xl font-black gold-gradient-text tracking-tighter">₹${player.price}</div>
                                 </div>
                             </div>
-
                             <div class="flex flex-col md:flex-row gap-8 items-center">
-                                <!-- Image with Rings -->
                                 <div class="relative group">
                                     <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
                                     <div class="w-48 h-48 md:w-56 md:h-56 rounded-full p-1 bg-gradient-to-b from-gray-700 to-black relative z-10">
@@ -575,12 +486,9 @@
                                     </div>
                                     ${globalState.highestBidder ? `<div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-1 rounded-full text-xs font-bold shadow-lg whitespace-nowrap z-20 border-2 border-black">Held by ${globalState.highestBidder}</div>` : ''}
                                 </div>
-
-                                <!-- Stats & Info -->
                                 <div class="flex-grow w-full">
                                     <h1 class="text-4xl md:text-5xl font-heading font-bold text-white mb-2 leading-none uppercase">${player.name}</h1>
                                     <p class="text-gray-400 text-lg mb-6 flex items-center gap-2"><i class="fas fa-chess-pawn text-yellow-500"></i> ${player.role}</p>
-                                    
                                     <div class="grid grid-cols-2 gap-4 mb-6">
                                         <div class="bg-white/5 rounded-xl p-4 border border-white/5">
                                             <div class="text-xs text-gray-500 uppercase mb-1">Base Price</div>
@@ -591,8 +499,6 @@
                                             <div class="text-xl font-bold font-mono ${isUrgent ? 'text-red-500' : 'text-blue-400'}">00:${String(globalState.timer).padStart(2,'0')}</div>
                                         </div>
                                     </div>
-
-                                    <!-- Timer Bar -->
                                     <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
                                         <div class="h-full transition-all duration-1000 ease-linear ${isUrgent ? 'bg-red-500' : 'bg-yellow-500'}" style="width: ${(globalState.timer/AUCTION_TIME)*100}%"></div>
                                     </div>
@@ -613,7 +519,6 @@
                 `;
             }
 
-            // Controls
             let controls = '';
             if(currentUserRole === 'host') {
                 if(!player) {
@@ -666,7 +571,6 @@
                             </button>
                         `;
                     }
-
                     controls = `
                         <div class="w-full max-w-5xl animate-enter">
                             ${btnContent}
@@ -679,7 +583,6 @@
             app.innerHTML = `
                 ${mainHtml}
                 ${controls}
-                <!-- Team Stats Quick View -->
                 <div class="w-full max-w-5xl grid grid-cols-2 gap-4 mt-8">
                     <div class="bg-gray-900/40 border border-gray-800 rounded-lg p-3 flex justify-between items-center">
                         <span class="text-red-500 font-bold text-sm">RED BULL</span>
